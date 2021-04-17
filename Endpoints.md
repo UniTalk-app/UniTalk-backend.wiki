@@ -8,6 +8,8 @@ Following endpoints are valid:
 ```json
 {
     "username": "user",
+    "firstName": "name",
+    "lastName": "last",
     "email": "a@a.com",
     "password": "test"
 }
