@@ -156,3 +156,122 @@ Following endpoints are valid:
 ## `/api/group/1/category/3`
 - Method: DELETE
 - If method is successfull status 204 is returned with no content
+
+
+# Thread endpoints
+
+Following endpoints are valid:
+## `/api/group/1/thread/all`
+- Method: GET
+- If method is successfull status 200 is returned along with JSON
+```json
+{
+     "_embedded": {
+          "threadList": [
+               {
+                    "thread_id": 1,
+                    "title": "ThreadTitle",
+                    "creator_id": 1,
+                    "category_id": 1,
+                    "last_reply_author_id": 1,
+                    "creation_timestamp": "2021-04-18T20:02:37.987+00:00",
+                    "last_reply_timestamp": "2021-04-18T20:02:37.987+00:00",
+                    "_links": {
+                         "self": {
+                              "href": "http://localhost:8080/api/group/1/thread/1"
+                         },
+                         "threads": {
+                              "href": "http://localhost:8080/api/group/1/thread/all"
+                         }
+                    }
+               }
+          ]
+     },
+     "_links": {
+          "self": {
+               "href": "http://localhost:8080/api/group/1/thread/all"
+          }
+     }
+}
+```
+
+## `/api/group/1/thread/1`
+- Method: GET
+- If method is successfull status 200 is returned along with JSON 
+```json
+{
+     "thread_id": 1,
+     "title": "ThreadTitle",
+     "creator_id": 1,
+     "category_id": 1,
+     "last_reply_author_id": 1,
+     "creation_timestamp": "2021-04-18T20:02:37.987+00:00",
+     "last_reply_timestamp": "2021-04-18T20:02:37.987+00:00",
+     "_links": {
+          "self": {
+               "href": "http://localhost:8080/api/group/1/thread/1"
+          },
+          "thread": {
+               "href": "http://localhost:8080/api/group/1/thread/all"
+          }
+     }
+}
+```
+
+## `/api/group/1/thread`
+- Method: POST
+- As request expected is JSON. Example:
+```json
+{
+     "category_id":"4",
+     "creation_timestamp":"2012-04-23T18:25:43.511Z",
+     "creator_id":"15",
+     "last_reply_author_id":"16",
+     "last_reply_timestamp":"2012-04-23T18:25:43.511Z",
+     "title":"rowerek",
+     "group_id":"6"
+}
+```
+- If method is successfull status 201 is returned along with JSON 
+```json
+{
+    "thread_id": 2,
+    "title": "rowerek",
+    "creator_id": 15,
+    "category_id": 4,
+    "last_reply_author_id": 16,
+    "creation_timestamp": "2012-04-23T18:25:43.511+00:00",
+    "last_reply_timestamp": "2012-04-23T18:25:43.511+00:00"
+}
+```
+
+## `/api/group/1/thread/2`
+- Method: PUT
+- As request expected is JSON. Example:
+```json
+{
+     "category_id":"4",
+     "creation_timestamp":"2012-04-23T18:25:43.511Z",
+     "creator_id":"15",
+     "last_reply_author_id":"16",
+     "last_reply_timestamp":"2012-04-23T18:25:43.511Z",
+     "title":"nowy rowerek",
+     "group_id":"6"
+}
+```
+- If method is successfull status 201 is returned along with JSON 
+```json
+{
+    "thread_id": 2,
+    "title": "nowy rowerek",
+    "creator_id": 15,
+    "category_id": 4,
+    "last_reply_author_id": 16,
+    "creation_timestamp": "2012-04-23T18:25:43.511+00:00",
+    "last_reply_timestamp": "2012-04-23T18:25:43.511+00:00"
+}
+```
+
+## `/api/group/1/thread/3`
+- Method: DELETE
+- If method is successfull status 200 is returned
