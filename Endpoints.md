@@ -275,3 +275,111 @@ Following endpoints are valid:
 ## `/api/group/1/thread/3`
 - Method: DELETE
 - If method is successfull status 200 is returned
+
+# Group endpoints
+
+Following endpoints are valid:
+## `/api/group/all`
+- Method: GET
+- If method is successfull status 200 is returned along with JSON
+```json
+{
+  "_embedded": {
+    "groupList": [
+      {
+        "id": 1,
+        "name": "Group1",
+        "creation_timestamp": "2021-04-18T15:33:27.710+00:00",
+        "_links": {
+          "self": {
+            "href": "http://localhost:8080/api/group/1"
+          },
+          "categories": {
+            "href": "http://localhost:8080/api/group/all"
+          }
+        }
+      }
+    ]
+  },
+  "_links": {
+    "self": {
+      "href": "http://localhost:8080/api/group/all"
+    }
+  }
+}
+```
+
+## `/api/group/1`
+- Method: GET
+- If method is successfull status 200 is returned along with JSON 
+```json
+{
+  "id": 1,
+  "name": "Group1",
+  "creation_timestamp": "2021-04-18T15:33:27.710+00:00",
+  "_links": {
+    "self": {
+      "href": "http://localhost:8080/api/group/1"
+    },
+    "categories": {
+      "href": "http://localhost:8080/api/group/all"
+    }
+  }
+}
+```
+
+## `/api/group`
+- Method: POST
+- As request expected is JSON. Example:
+```json
+{
+  "name" : "GroupNew",
+  "creation_timestamp": "2021-04-18T15:33:27.710+00:00"
+}
+```
+- If method is successfull status 201 is returned along with JSON 
+```json
+{
+  "id":1,
+  "name":"GroupNew",
+  "creation_timestamp":"2021-04-18T15:33:27.710+00:00",
+  "_links": {
+    "self": {
+      "href": "http://localhost:8080/api/group/1"
+    },
+    "categories": {
+      "href": "http://localhost:8080/api/group/all"
+    }
+  }
+}
+```
+
+## `/api/group/2`
+- Method: PUT
+- As request expected is JSON. Example:
+```json
+{
+  "name" : "GroupUpdated",
+  "creation_timestamp": "2021-04-18T15:33:27.710+00:00"
+}
+```
+- If method is successfull status 201 is returned along with JSON 
+```json
+{
+  "id":2,
+  "name":"GroupUpdated",
+  "creation_timestamp":"2021-04-18T15:33:27.710+00:00",
+  "_links": {
+    "self": {
+      "href": "http://localhost:8080/api/group/2"
+    },
+    "categories": {
+      "href": "http://localhost:8080/api/group/all"
+    }
+  }
+}
+```
+
+## `/api/group/2`
+- Method: DELETE
+- If method is successfull status 200 is returned
