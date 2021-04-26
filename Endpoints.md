@@ -155,6 +155,12 @@ Following endpoints are valid:
 
 ## `/api/group/1/category/3`
 - Method: DELETE
+- Deletes single category
+- If method is successfull status 204 is returned with no content
+
+## `/api/group/1/category/all`
+- Method: DELETE
+- Deletes all categories
 - If method is successfull status 204 is returned with no content
 
 
@@ -172,7 +178,7 @@ Following endpoints are valid:
                     "thread_id": 1,
                     "title": "ThreadTitle",
                     "creator_id": 1,
-                    "category_id": 1,
+                    "cat_id": 1,
                     "last_reply_author_id": 1,
                     "creation_timestamp": "2021-04-18T20:02:37.987+00:00",
                     "last_reply_timestamp": "2021-04-18T20:02:37.987+00:00",
@@ -203,7 +209,7 @@ Following endpoints are valid:
      "thread_id": 1,
      "title": "ThreadTitle",
      "creator_id": 1,
-     "category_id": 1,
+     "cat_id": 1,
      "last_reply_author_id": 1,
      "creation_timestamp": "2021-04-18T20:02:37.987+00:00",
      "last_reply_timestamp": "2021-04-18T20:02:37.987+00:00",
@@ -226,6 +232,7 @@ Following endpoints are valid:
      "category_id":"4",
      "creation_timestamp":"2012-04-23T18:25:43.511Z",
      "creator_id":"15",
+     "cat_id": 1,
      "last_reply_author_id":"16",
      "last_reply_timestamp":"2012-04-23T18:25:43.511Z",
      "title":"rowerek",
@@ -238,7 +245,7 @@ Following endpoints are valid:
     "thread_id": 2,
     "title": "rowerek",
     "creator_id": 15,
-    "category_id": 4,
+    "cat_id": 4,
     "last_reply_author_id": 16,
     "creation_timestamp": "2012-04-23T18:25:43.511+00:00",
     "last_reply_timestamp": "2012-04-23T18:25:43.511+00:00"
@@ -253,13 +260,14 @@ Following endpoints are valid:
      "category_id":"4",
      "creation_timestamp":"2012-04-23T18:25:43.511Z",
      "creator_id":"15",
+     "cat_id": 4,
      "last_reply_author_id":"16",
      "last_reply_timestamp":"2012-04-23T18:25:43.511Z",
      "title":"nowy rowerek",
      "group_id":"6"
 }
 ```
-- If method is successfull status 201 is returned along with JSON 
+- If method is successfull status 200 is returned along with JSON 
 ```json
 {
     "thread_id": 2,
@@ -274,7 +282,13 @@ Following endpoints are valid:
 
 ## `/api/group/1/thread/3`
 - Method: DELETE
-- If method is successfull status 200 is returned
+- Deletes one thread
+- If method is successfull status 204 is returned with no content
+
+## `/api/group/1/thread/all`
+- Method: DELETE
+- Deletes all threads
+- If method is successfull status 204 is returned with no content
 
 # Group endpoints
 
@@ -382,4 +396,10 @@ Following endpoints are valid:
 
 ## `/api/group/2`
 - Method: DELETE
-- If method is successfull status 200 is returned
+- Deletes one thread
+- If method is successfull status 204 is returned with no content
+
+## `/api/group/all`
+- Method: DELETE
+- Deletes all groups
+- If method is successfull status 204 is returned with no content
