@@ -443,7 +443,7 @@ otherwise when he does not have his previous avatar we get error message as a JS
     "message": "User does not have an avatar",
     "description": "uri=/api/avatar"
 }
-https://user-images.githubusercontent.com/68966632/118790578-32187180-b896-11eb-8f3b-992c7d20d4a2.png
+![](https://user-images.githubusercontent.com/68966632/118790578-32187180-b896-11eb-8f3b-992c7d20d4a2.png)
 ## `/api/avatar`
 - Method: DELETE
 - Deletes user's avatar
