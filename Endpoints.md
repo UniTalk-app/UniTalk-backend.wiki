@@ -403,3 +403,55 @@ Following endpoints are valid:
 - Method: DELETE
 - Deletes all groups
 - If method is successfull status 204 is returned with no content
+
+# Avatar endpoints
+
+Following endpoints are valid:
+## `/api/avatar`
+- Method: GET
+- If currently logged user has an avatar, it is returned, 
+otherwise we get error message as a JSON
+```json
+{
+    "statusCode": 404,
+    "timestamp": "2021-05-19T09:04:50.478+00:00",
+    "message": "User does not have an avatar",
+    "description": "uri=/api/avatar"
+}
+## `/api/avatar`
+- Method: POST
+- If currently logged user does not have an avatar, and sends an image
+ via multipart form, avatar for him is saved,
+otherwise we get error message as a JSON
+```json
+{
+    "statusCode": 404,
+    "timestamp": "2021-05-19T09:04:50.478+00:00",
+    "message": "User already has an avatar",
+    "description": "uri=/api/avatar"
+}
+![post](https://user-images.githubusercontent.com/68966632/118790313-eebe0300-b895-11eb-9930-393041a2982a.png)
+## `/api/avatar`
+- Method: PUT
+- If currently logged user has an avatar, and sends an image
+ via multipart form, new avatar for him is saved,
+otherwise when he does not have his previous avatar we get error message as a JSON
+```json
+{
+    "statusCode": 404,
+    "timestamp": "2021-05-19T09:04:50.478+00:00",
+    "message": "User does not have an avatar",
+    "description": "uri=/api/avatar"
+}
+![put](https://user-images.githubusercontent.com/68966632/118790578-32187180-b896-11eb-8f3b-992c7d20d4a2.png)
+## `/api/avatar`
+- Method: DELETE
+- Deletes user's avatar
+- If method is successfull status 204 is returned with no content,
+otherwise when user did not have an avatar, error is returned
+{
+    "statusCode": 404,
+    "timestamp": "2021-05-19T09:04:50.478+00:00",
+    "message": "User does not have an avatar",
+    "description": "uri=/api/avatar"
+}
