@@ -418,6 +418,7 @@ otherwise we get error message as a JSON
     "message": "User does not have an avatar",
     "description": "uri=/api/avatar"
 }
+```
 ## `/api/avatar`
 - Method: POST
 - If currently logged user does not have an avatar, and sends an image
@@ -430,6 +431,7 @@ otherwise we get error message as a JSON
     "message": "User already has an avatar",
     "description": "uri=/api/avatar"
 }
+```
 ![post](https://user-images.githubusercontent.com/68966632/118790313-eebe0300-b895-11eb-9930-393041a2982a.png)
 ## `/api/avatar`
 - Method: PUT
@@ -443,15 +445,18 @@ otherwise when he does not have his previous avatar we get error message as a JS
     "message": "User does not have an avatar",
     "description": "uri=/api/avatar"
 }
-![](https://user-images.githubusercontent.com/68966632/118790578-32187180-b896-11eb-8f3b-992c7d20d4a2.png)
+```
+![PUT](https://user-images.githubusercontent.com/68966632/118790578-32187180-b896-11eb-8f3b-992c7d20d4a2.png)
 ## `/api/avatar`
 - Method: DELETE
 - Deletes user's avatar
 - If method is successfull status 204 is returned with no content,
 otherwise when user did not have an avatar, error is returned
+```json
 {
     "statusCode": 404,
     "timestamp": "2021-05-19T09:04:50.478+00:00",
     "message": "User does not have an avatar",
     "description": "uri=/api/avatar"
 }
+```
